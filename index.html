@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasky — Tasks & Rewards</title>
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" class="toast" role="status"></div>
+
+<!-- ===== MODAL (Delete Confirmation) ===== -->
+<div id="modal-overlay" class="modal-overlay" hidden>
+  <div class="modal">
+    <h3 id="modal-title">Delete this task?</h3>
+    <p id="modal-text">This will remove the task from the Home page.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="modal-cancel" type="button">Cancel</button>
+      <button class="btn btn-danger" id="modal-confirm" type="button">Delete Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1. HOME / TASK DASHBOARD ============ -->
+<section id="screen-home" class="screen active">
+  <header class="app-header">
+    <div class="brand">Tasky</div>
+    <div class="header-right">
+      <span class="coin-badge">🪙 <span id="home-coins">250</span> Coins</span>
+      <button class="icon-btn" id="btn-profile" title="Profile" type="button">👤</button>
+      <button class="icon-btn" id="btn-admin" title="Admin" type="button">🛡️</button>
+    </div>
+  </header>
+
+  <button id="profile-box" class="profile-box" type="button">Create Profile</button>
+
+  <h1 class="page-title">Tasks</h1>
+  <div id="task-list" class="task-list"></div>
+
+  <div class="home-footer">
+    <button class="btn btn-whatsapp" id="btn-whatsapp-home" type="button">WhatsApp</button>
+    <div class="policy-links">
+      <a href="#" data-policy="Privacy Policy">Privacy Policy</a>
+      <a href="#" data-policy="Terms">Terms</a>
+      <a href="#" data-policy="Contact">Contact</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TASK DETAILS ============ -->
+<section id="screen-task-details" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="home" type="button">← Back</button>
+  </div>
+  <div class="details-body">
+    <img id="td-image" class="task-image-lg" src="" alt="Task image">
+    <div class="task-no">Task #<span id="td-number"></span></div>
+    <h2 id="td-title"></h2>
+    <div class="coin-badge">🪙 <span id="td-reward"></span> Coins</div>
+    <p id="td-description" class="muted"></p>
+
+    <h3 class="section-heading">What You Need To Do</h3>
+    <ol id="td-todo" class="num-list"></ol>
+
+    <h3 class="section-heading">Rules</h3>
+    <ul id="td-rules" class="dash-list"></ul>
+
+    <div class="field-label">Target URL</div>
+    <button class="btn btn-outline btn-block" id="td-open-target" type="button">Open Target</button>
+  </div>
+  <div class="sticky-bottom">
+    <button class="btn btn-whatsapp btn-block" id="td-whatsapp" type="button">Send Video on WhatsApp</button>
+  </div>
+</section>
+
+<!-- ============ 3. CREATE PROFILE ============ -->
+<section id="screen-create-profile" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="home" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Create Your Profile</h1>
+  <form id="form-create-profile" class="form" novalidate>
+    <label class="field">
+      <span class="field-label">Name</span>
+      <input type="text" id="cp-name" placeholder="Enter your name" autocomplete="name">
+    </label>
+    <label class="field">
+      <span class="field-label">Country</span>
+      <select id="cp-country">
+        <option value="">Select country</option>
+        <option>India</option>
+        <option>Bangladesh</option>
+        <option>United States</option>
+        <option>United Kingdom</option>
+        <option>Canada</option>
+      </select>
+    </label>
+    <label class="field">
+      <span class="field-label">State</span>
+      <select id="cp-state">
+        <option value="">Select state</option>
+        <option>West Bengal</option>
+        <option>Dhaka</option>
+        <option>Maharashtra</option>
+        <option>Karnataka</option>
+        <option>Texas</option>
+        <option>Ontario</option>
+      </select>
+    </label>
+
+    <h3 class="section-heading">Create Your Password</h3>
+    <label class="field">
+      <span class="field-label">Password</span>
+      <span class="password-wrap">
+        <input type="password" id="cp-password" placeholder="••••••••••">
+        <button type="button" class="eye-btn" data-eye="cp-password" aria-label="Show or hide password">👁</button>
+      </span>
+    </label>
+    <label class="field">
+      <span class="field-label">Confirm Password</span>
+      <span class="password-wrap">
+        <input type="password" id="cp-password2" placeholder="••••••••••">
+        <button type="button" class="eye-btn" data-eye="cp-password2" aria-label="Show or hide password">👁</button>
+      </span>
+    </label>
+    <p class="form-error" id="cp-error" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Create Profile</button>
+  </form>
+</section>
+
+<!-- ============ 4. LOGIN WITH PASSWORD ============ -->
+<section id="screen-login" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="home" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Login With Password</h1>
+  <p class="muted">Welcome back, <strong id="login-username"></strong></p>
+  <form id="form-login" class="form" novalidate>
+    <label class="field">
+      <span class="field-label">Password</span>
+      <span class="password-wrap">
+        <input type="password" id="li-password" placeholder="••••••••••">
+        <button type="button" class="eye-btn" data-eye="li-password" aria-label="Show or hide password">👁</button>
+      </span>
+    </label>
+    <p class="form-error" id="li-error" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Login</button>
+    <button class="btn btn-outline btn-block" id="btn-create-new-profile" type="button">Create New Profile</button>
+  </form>
+</section>
+
+<!-- ============ 5. USER PROFILE ============ -->
+<section id="screen-user-profile" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="home" type="button">← Back</button>
+  </div>
+  <div class="profile-card">
+    <div class="avatar">👤</div>
+    <h2 id="up-name"></h2>
+    <div class="profile-rows">
+      <div class="profile-row"><span>Country</span><strong id="up-country"></strong></div>
+      <div class="profile-row"><span>State</span><strong id="up-state"></strong></div>
+      <div class="profile-row"><span>User ID</span><strong id="up-userid"></strong></div>
+    </div>
+    <div class="balance-line">Coin Balance: <span class="coin-badge">🪙 <span id="up-coins"></span> Coins</span></div>
+  </div>
+  <button class="btn btn-primary btn-block" id="btn-coin-history" type="button">Coin History</button>
+</section>
+
+<!-- ============ 6. COIN HISTORY (USER) ============ -->
+<section id="screen-coin-history" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="user-profile" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Coin History</h1>
+  <div id="coin-history-list" class="history-list"></div>
+</section>
+
+<!-- ============ 7. UNLOCK ADMIN PANEL ============ -->
+<section id="screen-admin-unlock" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="home" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Unlock Admin Panel</h1>
+  <form id="form-admin-unlock" class="form" novalidate>
+    <label class="field">
+      <span class="field-label">Admin Code (10 digits)</span>
+      <span class="password-wrap">
+        <input type="password" id="au-code" inputmode="numeric" maxlength="10" placeholder="••••••••••">
+        <button type="button" class="eye-btn" data-eye="au-code" aria-label="Show or hide admin code">👁</button>
+      </span>
+    </label>
+    <p class="form-error" id="au-error" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Unlock</button>
+  </form>
+</section>
+
+<!-- ============ 8. ADMIN PANEL ============ -->
+<section id="screen-admin-panel" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="home" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Admin Panel</h1>
+  <div class="admin-menu">
+    <button class="btn btn-primary btn-block" data-nav="admin-task-details" type="button">Task Details</button>
+    <button class="btn btn-primary btn-block" data-nav="admin-add-task" type="button">Add Task</button>
+    <button class="btn btn-primary btn-block" data-nav="admin-add-coins" type="button">Add Coins</button>
+    <button class="btn btn-outline btn-block" id="btn-lock-admin" type="button">Lock Admin</button>
+  </div>
+</section>
+
+<!-- ============ 9. ADMIN TASK DETAILS / SEARCH ============ -->
+<section id="screen-admin-task-details" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="admin-panel" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Task Details</h1>
+  <div class="search-row">
+    <input type="search" id="admin-task-search" placeholder="Search by Task Number or Task Name">
+    <button class="btn btn-primary" id="btn-task-search" type="button">Search</button>
+  </div>
+  <div id="admin-task-results" class="task-list"></div>
+</section>
+
+<!-- ============ 10. EDIT TASK ============ -->
+<section id="screen-edit-task" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="admin-task-details" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Edit Task</h1>
+  <form id="form-edit-task" class="form" novalidate>
+    <label class="field"><span class="field-label">Task Number</span><input type="number" id="et-number" min="1"></label>
+    <label class="field"><span class="field-label">Task Title</span><input type="text" id="et-title"></label>
+    <label class="field"><span class="field-label">Task Image</span><input type="file" id="et-image" accept="image/*"></label>
+    <div id="et-image-preview-wrap" class="image-preview-wrap"><img id="et-image-preview" src="" alt="Task image preview"></div>
+    <label class="field"><span class="field-label">Reward Coins</span><input type="number" id="et-reward" min="0"></label>
+    <label class="field"><span class="field-label">Target URL</span><input type="url" id="et-url"></label>
+    <label class="field"><span class="field-label">Description</span><textarea id="et-description" rows="3"></textarea></label>
+    <label class="field"><span class="field-label">What You Need To Do (one step per line)</span><textarea id="et-todo" rows="4"></textarea></label>
+    <label class="field"><span class="field-label">Rules (one rule per line)</span><textarea id="et-rules" rows="4"></textarea></label>
+    <p class="form-error" id="et-error" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Save Changes</button>
+    <button class="btn btn-outline btn-block" data-nav="admin-task-details" type="button">Cancel</button>
+  </form>
+</section>
+
+<!-- ============ 11. ADD TASK ============ -->
+<section id="screen-add-task" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="admin-panel" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Add New Task</h1>
+  <form id="form-add-task" class="form" novalidate>
+    <label class="field"><span class="field-label">Task Number</span><input type="number" id="at-number" min="1"></label>
+    <label class="field"><span class="field-label">Task Title</span><input type="text" id="at-title"></label>
+    <label class="field"><span class="field-label">Task Image</span><input type="file" id="at-image" accept="image/*"></label>
+    <div id="at-image-preview-wrap" class="image-preview-wrap" hidden><img id="at-image-preview" src="" alt="Task image preview"></div>
+    <label class="field"><span class="field-label">Reward Coins</span><input type="number" id="at-reward" min="0"></label>
+    <label class="field"><span class="field-label">Target URL</span><input type="url" id="at-url" placeholder="https://"></label>
+    <label class="field"><span class="field-label">Description</span><textarea id="at-description" rows="3"></textarea></label>
+    <label class="field"><span class="field-label">What You Need To Do (one step per line)</span><textarea id="at-todo" rows="4"></textarea></label>
+    <label class="field"><span class="field-label">Rules (one rule per line)</span><textarea id="at-rules" rows="4"></textarea></label>
+    <p class="form-error" id="at-error" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Add Task</button>
+    <button class="btn btn-outline btn-block" data-nav="admin-panel" type="button">Cancel</button>
+  </form>
+</section>
+
+<!-- ============ 12. ADD COINS ============ -->
+<section id="screen-add-coins" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="admin-panel" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Add Coins</h1>
+  <div class="search-row">
+    <input type="search" id="admin-user-search" placeholder="Enter User ID or Name">
+    <button class="btn btn-primary" id="btn-user-search" type="button">Search</button>
+  </div>
+  <div id="admin-user-results" class="task-list"></div>
+</section>
+
+<!-- ============ 13. ADMIN USER PROFILE RESULT ============ -->
+<section id="screen-admin-user-profile" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="add-coins" type="button">← Back</button>
+  </div>
+  <div class="profile-card">
+    <div class="avatar">👤</div>
+    <h2 id="aup-name"></h2>
+    <div class="profile-rows">
+      <div class="profile-row"><span>User ID</span><strong id="aup-userid"></strong></div>
+      <div class="profile-row"><span>Country</span><strong id="aup-country"></strong></div>
+      <div class="profile-row"><span>State</span><strong id="aup-state"></strong></div>
+    </div>
+    <div class="balance-line">Current Balance: <span class="coin-badge">🪙 <span id="aup-coins"></span> Coins</span></div>
+  </div>
+
+  <form id="form-add-coins" class="form" novalidate>
+    <label class="field"><span class="field-label">Add Coins</span><input type="number" id="ac-amount" min="1" placeholder="50"></label>
+    <label class="field"><span class="field-label">Reason</span><input type="text" id="ac-reason" placeholder="Task approved"></label>
+    <p class="form-error" id="ac-error" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit">Add Coins</button>
+    <button class="btn btn-outline btn-block" data-nav="admin-coin-history" type="button">Coin History</button>
+  </form>
+</section>
+
+<!-- ============ 14. ADMIN USER COIN HISTORY ============ -->
+<section id="screen-admin-coin-history" class="screen">
+  <div class="sub-header">
+    <button class="back-btn" data-nav="admin-user-profile" type="button">← Back</button>
+  </div>
+  <h1 class="page-title">Coin History</h1>
+  <p class="muted" id="ach-username"></p>
+  <div id="admin-coin-history-list" class="history-list"></div>
+</section>
+
+<script src="app.js?v=5"></script>
+</body>
+</html>
